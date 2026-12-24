@@ -118,8 +118,8 @@ laravel route:list
 ## Progress
 
 - [x] Week 1: Install and project layout
-- [ ] Week 2: Routes, handlers, and config
-- [ ] Week 3: Migrations, models, and factories
+- [x] Week 2: Routes, handlers, and config
+- [x] Week 3: Migrations, models, and factories
 - [ ] Week 4: Queries, relations, and seeding
 - [ ] Week 5: Validation and forms
 - [ ] Week 6: Inertia pages and error handling
