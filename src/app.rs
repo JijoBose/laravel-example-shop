@@ -27,6 +27,16 @@ pub fn configure() -> ApplicationBuilder {
                     .append(log_request_time);
             });
         })
+        .booted(async |_| {
+            laravel::db::listen(|query| {
+                tracing::debug!(
+                    sql = %query.sql,
+                    elapsed = %query.elapsed,
+                    location = %query.location,
+                    "Query executed",
+                );
+            });
+        })
 }
 
 pub fn create() -> Application {
