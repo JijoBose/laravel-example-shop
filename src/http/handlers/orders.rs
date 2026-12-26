@@ -2,6 +2,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::model::create;
 use laravel::prelude::*;
 
+use crate::jobs::SendOrderConfirmation;
 use crate::models::{Order, OrderPolicy, Product, User};
 
 pub async fn create() -> laravel::Result<Page> {
@@ -33,6 +34,8 @@ pub async fn store(
         total,
     })
     .await?;
+
+    SendOrderConfirmation { order: order.clone() }.dispatch().await?;
 
     Ok(redirect!(index).with("status", format!("Order {} placed", order.id)))
 }
