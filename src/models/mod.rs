@@ -1,7 +1,7 @@
-mod user;
 mod order;
 mod product;
+mod user;
 
-pub use user::{User, UserFactory};
-pub use order::Order;
+pub use order::{Order, OrderPolicy};
 pub use product::{Product, ProductFactory};
+pub use user::{User, UserFactory};

@@ -18,11 +18,7 @@ pub async fn index(Query(filters): Query<ProductFilters>) -> laravel::Result<Pag
         query = query.filter(Product::name.contains(search));
     }
 
-    let products: Paginator<Product> = query
-        .order_by(Product::name)
-        .order_by(Product::id)
-        .paginate(12)
-        .await?;
+    let products: Paginator<Product> = query.order_by(Product::name).order_by(Product::id).paginate(12).await?;
 
     Ok(inertia::render("Products/Index", props! { products, filters }))
 }

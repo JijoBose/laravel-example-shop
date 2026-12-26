@@ -2,7 +2,7 @@ use laravel::inertia::{self, Page, props};
 use laravel::model::create;
 use laravel::prelude::*;
 
-use crate::models::{Order, Product, User};
+use crate::models::{Order, OrderPolicy, Product, User};
 
 pub async fn create() -> laravel::Result<Page> {
     let products = Product::query().order_by(Product::name).get().await?;
@@ -46,4 +46,12 @@ pub async fn index(Authenticated(user): Authenticated<User>) -> laravel::Result<
         .await?;
 
     Ok(inertia::render("Orders/Index", props! { orders }))
+}
+
+pub async fn show(Authenticated(user): Authenticated<User>, mut order: Order) -> laravel::Result<Page> {
+    user.authorize(OrderPolicy::view, &order).await?;
+
+    order.load(Order::product).await?;
+
+    Ok(inertia::render("Orders/Show", props! { order }))
 }
