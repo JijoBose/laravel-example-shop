@@ -3,10 +3,11 @@ import { Form, Link } from '@inertiajs/react';
 type Product = { id: number; name: string; price: string; stock: number };
 type Paginator = { data: Product[]; current_page: number; last_page: number };
 
-export default function Index({ products, filters }: { products: Paginator; filters: { search: string | null } }) {
+export default function Index({ products, filters, total }: { products: Paginator; filters: { search: string | null }; total: number }) {
     return (
         <main className="mx-auto max-w-3xl p-8">
             <h1 className="text-2xl font-semibold">Products</h1>
+            <p className="mt-2 text-sm text-gray-600">{total} products available</p>
 
             <Form action="/products" method="get" className="mt-4 flex gap-2">
                 <input name="search" defaultValue={filters.search ?? ''} placeholder="Search" className="border p-2" />

@@ -1,3 +1,4 @@
+use laravel::cache;
 use laravel::inertia::{self, Page, props};
 use laravel::pagination::Paginator;
 use laravel::prelude::*;
@@ -19,8 +20,9 @@ pub async fn index(Query(filters): Query<ProductFilters>) -> laravel::Result<Pag
     }
 
     let products: Paginator<Product> = query.order_by(Product::name).order_by(Product::id).paginate(12).await?;
+    let total: u64 = cache::remember("products:count", 5.minutes(), async || Product::query().count().await).await?;
 
-    Ok(inertia::render("Products/Index", props! { products, filters }))
+    Ok(inertia::render("Products/Index", props! { products, filters, total }))
 }
 
 pub async fn show(product: Product) -> laravel::Result<Page> {
